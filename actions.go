@@ -340,9 +340,9 @@ func (server *ServerStruct) setSignupPasswordAction(actionInvocationId string, s
 		return newActionError(errorCodeInvalidPasswordLength)
 	}
 
-	passwordStrong, err := verifyUserPasswordStrength(password)
+	passwordStrong, err := verifyUserPasswordStrength(password, server.checkPwned)
 	if err != nil {
-		errorMessage := fmt.Sprintf("failed to verify user password strength: %s", err.Error())
+		errorMessage := fmt.Sprintf("failed to verify user password strength - if the pwned password API is unavailable, consider using the disablePwnedCheck option: %s", err.Error())
 		server.errorLogger.LogActionError(server.clock.Now(), errorMessage, actionInvocationId, ActionSetSignupPassword)
 
 		return newActionError(errorCodeInternalError)
@@ -1490,9 +1490,9 @@ func (server *ServerStruct) setUserPasswordUpdateNewPasswordAction(actionInvocat
 		return newActionError(errorCodeInvalidPasswordLength)
 	}
 
-	newPasswordStrong, err := verifyUserPasswordStrength(password)
+	newPasswordStrong, err := verifyUserPasswordStrength(password, server.checkPwned)
 	if err != nil {
-		errorMessage := fmt.Sprintf("failed to verify user password strength: %s", err.Error())
+		errorMessage := fmt.Sprintf("failed to verify user password strength - if the pwned password API is unavailable, consider using the disablePwnedCheck option: %s", err.Error())
 		server.errorLogger.LogActionError(server.clock.Now(), errorMessage, actionInvocationId, ActionSetUserPasswordUpdateNewPassword)
 
 		return newActionError(errorCodeInternalError)
@@ -2083,9 +2083,9 @@ func (server *ServerStruct) setUserPasswordResetNewPasswordAction(actionInvocati
 		return newActionError(errorCodeInvalidPasswordLength)
 	}
 
-	passwordStrong, err := verifyUserPasswordStrength(password)
+	passwordStrong, err := verifyUserPasswordStrength(password, server.checkPwned)
 	if err != nil {
-		errorMessage := fmt.Sprintf("failed to verify user password strength: %s", err.Error())
+		errorMessage := fmt.Sprintf("failed to verify user password strength - if the pwned password API is unavailable, consider using the disablePwnedCheck option: %s", err.Error())
 		server.errorLogger.LogActionError(server.clock.Now(), errorMessage, actionInvocationId, ActionSetUserPasswordResetNewPassword)
 
 		return newActionError(errorCodeInternalError)

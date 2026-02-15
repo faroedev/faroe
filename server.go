@@ -20,6 +20,7 @@ type ServerStruct struct {
 	newEmailAddressChecker         EmailAddressCheckerInterface
 	emailSender                    EmailSenderInterface
 	sessionConfig                  SessionConfigStruct
+	checkPwned                     bool
 
 	verifyUserPasswordRateLimit                             *tokenBucketRateLimit
 	sendEmailRateLimit                                      *tokenBucketRateLimit
@@ -35,6 +36,8 @@ type ServerStruct struct {
 // It is not used in for sign ins or user password resets.
 //
 // InactivityTimeout and ActivityCheckInterval should be a non-zero value in sessionConfig.
+//
+// disablePwnedCheck disables checking passwords against the Have I Been Pwned database.
 func NewServer(
 	storage StorageInterface,
 	userStore UserStoreInterface,
@@ -46,6 +49,7 @@ func NewServer(
 	newEmailAddressChecker EmailAddressCheckerInterface,
 	emailSender EmailSenderInterface,
 	sessionConfig SessionConfigStruct,
+	disablePwnedCheck bool,
 ) *ServerStruct {
 	verifyUserPasswordRateLimit := newTokenBucketRateLimit(storage, storageKeyPrefixVerifyUserPasswordTokenBucket, clock, 5, time.Minute)
 	sendEmailRateLimit := newTokenBucketRateLimit(storage, storageKeyPrefixSendEmailTokenBucket, clock, 5, 30*time.Minute)
@@ -63,6 +67,7 @@ func NewServer(
 		newEmailAddressChecker:         newEmailAddressChecker,
 		emailSender:                    emailSender,
 		sessionConfig:                  sessionConfig,
+		checkPwned:                     !disablePwnedCheck,
 
 		verifyUserPasswordRateLimit:                             verifyUserPasswordRateLimit,
 		sendEmailRateLimit:                                      sendEmailRateLimit,
