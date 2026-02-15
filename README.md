@@ -46,6 +46,7 @@ func main() {
 		faroe.AllowAllEmailAddresses,
 		emailSender,
 		sessionConfig,
+		false, // disablePwnedCheck
 	)
 }
 ```
